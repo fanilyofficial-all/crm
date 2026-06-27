@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { COMPANY } from "@/lib/company";
 
 // ── number to words (Indian system) ─────────────────────────
 const ONES = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine",
@@ -111,7 +112,7 @@ function ProformaContent() {
         .catch(() => setError("Failed to load proforma from database."));
     } else {
       try {
-        const raw = sessionStorage.getItem("printribe_proforma");
+        const raw = sessionStorage.getItem("fanily_proforma");
         if (!raw) { setError("No proforma data found. Please go back and click Generate Proforma."); return; }
         setData(JSON.parse(raw));
       } catch {
@@ -241,7 +242,7 @@ function ProformaContent() {
               </div>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/Printribe-Logo-TM-without-bg-1@2x.png" alt="Printribe"
+            <img src="/logo.png" alt="Logo"
               style={{ width: 402, height: "auto", objectFit: "contain", minWidth: 310, maxWidth: 402 }} />
           </section>
 
@@ -261,23 +262,23 @@ function ProformaContent() {
             }}>
               <div style={{ lineHeight: "28px", fontWeight: 500 }}>Billed By</div>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8, fontSize: 20, color: "#000" }}>
-                <h3 style={{ alignSelf: "stretch", margin: 0, fontSize: "inherit", letterSpacing: "-0.25px", lineHeight: "32px", fontWeight: 700, fontFamily: "inherit" }}>PRINTRIBE</h3>
+                <h3 style={{ alignSelf: "stretch", margin: 0, fontSize: "inherit", letterSpacing: "-0.25px", lineHeight: "32px", fontWeight: 700, fontFamily: "inherit" }}>{COMPANY.name}</h3>
                 <div style={{ width: "100%", fontSize: 18, lineHeight: "28px", fontWeight: 500, display: "inline-block", maxWidth: 431 }}>
-                  1, Mallayya Industrial Area, Kereguddadahalli, Chikkabanavara, Bengaluru, Karnataka, 560090
+                  {COMPANY.address}
                 </div>
               </div>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8, fontSize: 16 }}>
                 <div style={{ alignSelf: "stretch", display: "flex", alignItems: "flex-start", gap: 16 }}>
                   <div style={{ lineHeight: "24px" }}>GSTIN</div>
-                  <div style={{ fontWeight: 500, color: "#000", lineHeight: "24px" }}>29ABAFP5040J1Z6</div>
+                  <div style={{ fontWeight: 500, color: "#000", lineHeight: "24px" }}>{COMPANY.gstin}</div>
                 </div>
                 <div style={{ alignSelf: "stretch", display: "flex", alignItems: "flex-start", gap: 16 }}>
                   <div style={{ width: 50, flexShrink: 0, lineHeight: "24px" }}>Email</div>
-                  <div style={{ fontWeight: 500, color: "#000", lineHeight: "24px" }}>info@theprintribe.com</div>
+                  <div style={{ fontWeight: 500, color: "#000", lineHeight: "24px" }}>{COMPANY.email}</div>
                 </div>
                 <div style={{ alignSelf: "stretch", display: "flex", alignItems: "flex-start", gap: 16 }}>
                   <div style={{ minWidth: 50, lineHeight: "24px" }}>Phone</div>
-                  <div style={{ fontWeight: 500, color: "#000", lineHeight: "24px" }}>+91 88848 63036</div>
+                  <div style={{ fontWeight: 500, color: "#000", lineHeight: "24px" }}>{COMPANY.phone}</div>
                 </div>
               </div>
             </div>
@@ -403,11 +404,11 @@ function ProformaContent() {
                         <div style={{ lineHeight: "24px" }}>Account Type</div>
                       </div>
                       <div style={{ display: "flex", flexDirection: "column", gap: 8, color: "#000" }}>
-                        <div style={{ lineHeight: "24px", fontWeight: 500 }}>HDFC Bank, Amruthalli Branch</div>
-                        <div style={{ lineHeight: "24px", fontWeight: 500 }}>PRINTRIBE</div>
-                        <div style={{ lineHeight: "24px", fontWeight: 500 }}>59209967439181</div>
-                        <div style={{ lineHeight: "24px", fontWeight: 500 }}>HDFC0004829</div>
-                        <div style={{ lineHeight: "24px", fontWeight: 500 }}>Current</div>
+                        <div style={{ lineHeight: "24px", fontWeight: 500 }}>{COMPANY.bank.name}, {COMPANY.bank.branch}</div>
+                        <div style={{ lineHeight: "24px", fontWeight: 500 }}>{COMPANY.bank.accountHolder}</div>
+                        <div style={{ lineHeight: "24px", fontWeight: 500 }}>{COMPANY.bank.accountNumber}</div>
+                        <div style={{ lineHeight: "24px", fontWeight: 500 }}>{COMPANY.bank.ifsc}</div>
+                        <div style={{ lineHeight: "24px", fontWeight: 500 }}>{COMPANY.bank.type}</div>
                       </div>
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, flexShrink: 0 }}>
@@ -480,8 +481,8 @@ function ProformaContent() {
                 {/* Signature */}
                 <div style={{ alignSelf: "stretch", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", padding: "12px 0", textAlign: "right" }}>
                   <div style={{ width: 336, letterSpacing: "-0.5px", lineHeight: "36px", display: "inline-block", flexShrink: 0, maxWidth: "100%" }}>
-                    <span style={{ fontWeight: 600 }}>For PRINTRIBE<br /></span>
-                    <span style={{ fontSize: 20, fontFamily: '"La Belle Aurore", cursive', color: ACCENT, lineHeight: "36px" }}>Nehal Ganapathy<br /></span>
+                    <span style={{ fontWeight: 600 }}>For {COMPANY.name}<br /></span>
+                    <span style={{ fontSize: 20, fontFamily: '"La Belle Aurore", cursive', color: ACCENT, lineHeight: "36px" }}>{COMPANY.authorizedSignatory}<br /></span>
                     <span style={{ fontWeight: 600 }}>Authorized Signatory</span>
                   </div>
                 </div>

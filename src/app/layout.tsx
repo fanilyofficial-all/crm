@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Printribe CRM",
-  description: "Operations CRM for Printribe",
+  title: "Fanily CRM",
+  description: "Operations CRM for your business",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

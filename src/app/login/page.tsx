@@ -12,7 +12,7 @@ import {
 export default function LoginPage() {
   const router = useRouter();
   const supabase = createClient();
-  const [email, setEmail] = useState("theprintribe@gmail.com");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
   const [error, setError] = useState("");
@@ -60,8 +60,8 @@ export default function LoginPage() {
         {/* Logo */}
         <div style={{ marginBottom: 32, display: "flex", justifyContent: "center" }}>
           <Image
-            src="/Printribe-Logo-TM-without-bg-1@2x.png"
-            alt="Printribe"
+            src="/logo.png"
+            alt="Logo"
             width={160}
             height={52}
             style={{ objectFit: "contain" }}

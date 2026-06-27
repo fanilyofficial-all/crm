@@ -7,7 +7,7 @@ export type DateFilter = {
   to: string;   // YYYY-MM-DD
 };
 
-const STORAGE_KEY = "printribe_date_filter";
+const STORAGE_KEY = "fanily_date_filter";
 
 function fyBounds(year: number) {
   // FY runs Apr 1 – Mar 31

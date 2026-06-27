@@ -146,7 +146,7 @@ export default function QuotesPage() {
       if (!res.ok) throw new Error("Failed to save");
       const saved = await res.json();
 
-      sessionStorage.setItem("printribe_proforma", JSON.stringify(proformaData));
+      sessionStorage.setItem("fanily_proforma", JSON.stringify(proformaData));
       await loadProformas();
       window.open(`/proforma/view?id=${saved.id}`, "_blank");
     } catch (e) {
@@ -161,7 +161,7 @@ export default function QuotesPage() {
     const res = await fetch(`/api/proformas/${id}`);
     if (!res.ok) return;
     const p = await res.json();
-    sessionStorage.setItem("printribe_proforma", JSON.stringify(p.data));
+    sessionStorage.setItem("fanily_proforma", JSON.stringify(p.data));
     window.open(`/proforma/view?id=${id}`, "_blank");
   }
 

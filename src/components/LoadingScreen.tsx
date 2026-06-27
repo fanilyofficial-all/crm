@@ -28,8 +28,8 @@ export default function LoadingScreen() {
       `}</style>
 
       <img
-        src="/Printribe-Logo-TM-without-bg-1@2x.png"
-        alt="Printribe"
+        src="/logo.png"
+        alt="Logo"
         className="pt-logo"
         style={{ width: 140, height: "auto", marginBottom: 28 }}
       />

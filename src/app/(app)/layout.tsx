@@ -45,8 +45,8 @@ function AppShell({ children }: { children: React.ReactNode }) {
           </button>
 
           <Image
-            src="/Printribe-Logo-TM-without-bg-1@2x.png"
-            alt="Printribe"
+            src="/logo.png"
+            alt="Logo"
             width={100}
             height={32}
             style={{ objectFit: "contain" }}

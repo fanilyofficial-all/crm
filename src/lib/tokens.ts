@@ -1,4 +1,4 @@
-// Printribe CRM — Design System Tokens
+// Fanily CRM — Design System Tokens
 
 // — Brand & Primary —
 export const PRIMARY       = "#4F46E5";

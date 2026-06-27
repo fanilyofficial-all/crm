@@ -43,7 +43,7 @@ export default function AgentChat() {
     return localStorage.getItem("agent_open") === "true";
   });
   const [messages, setMessages] = useState<Message[]>([
-    { role: "assistant", text: "Hey! Harvey here 👋 Your Printribe business brain. Ask me anything — orders, clients, revenue, what's overdue, what's killing your margins. Or just tell me what to create or update and I'll handle it." },
+    { role: "assistant", text: "Hey! Harvey here 👋 Your business brain. Ask me anything — orders, clients, revenue, what's overdue, what's killing your margins. Or just tell me what to create or update and I'll handle it." },
   ]);
   const [input, setInput]     = useState("");
   const [loading, setLoading] = useState(false);
@@ -184,7 +184,7 @@ export default function AgentChat() {
               </div>
               <div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "#3b1fa8", letterSpacing: "-0.01em" }}>Harvey</div>
-                <div style={{ fontSize: 10, color: "#7c3aed", opacity: 0.65, marginTop: 1 }}>Your Printribe AI</div>
+                <div style={{ fontSize: 10, color: "#7c3aed", opacity: 0.65, marginTop: 1 }}>Your Business AI</div>
               </div>
             </div>
             <button onClick={clearChat} style={{

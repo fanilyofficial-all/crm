@@ -18,14 +18,11 @@ const NAV = [
   { href: "/quotes", label: "Quotes", key: "quotes", icon: "M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" },
 ];
 
-function PrintribeLogo() {
+function AppLogo() {
   return (
     <div style={{ padding: "20px 20px 14px", borderBottom: `1px solid ${BORDER}` }}>
-      <Image src="/Printribe-Logo-TM-without-bg-1@2x.png" alt="Printribe" width={148} height={48}
+      <Image src="/logo.png" alt="Logo" width={148} height={48}
         style={{ objectFit: "contain", objectPosition: "left center" }} priority />
-      <div style={{ fontSize: 9.5, color: MUTED, letterSpacing: "0.1em", textTransform: "uppercase", marginTop: 4, fontWeight: 500, paddingLeft: 2 }}>
-        Custom Quality Delivered
-      </div>
     </div>
   );
 }
@@ -100,7 +97,7 @@ export default function Sidebar({ activeJobCount = 0, isOpen = false, onClose }:
           alignItems: "center", justifyContent: "center", color: "#64748B", fontSize: 16,
         }}>✕</button>
 
-      <PrintribeLogo />
+      <AppLogo />
 
       <nav style={{ padding: "6px 10px", flex: 1, overflowY: "auto" }}>
         {visibleNav.map(n => {
